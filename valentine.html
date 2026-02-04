@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's 💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+
+    /* Fond animé avec GIF */
+    background: url('https://media.giphy.com/media/l0Exk8EUzSLsrErEQ/giphy.gif') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Coeurs animés */
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+}
+
+h1 {
+    color: #fff;
+    font-size: 36px;
+    text-shadow: 2px 2px #d1006c;
+}
+
+h2 {
+    color: #fff;
+    text-shadow: 1px 1px #b30059;
+}
+
+img {
+    width: 260px;
+    margin: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+#yes {
+    background-color: #ff4d88;
+    color: white;
+}
+
+#no {
+    background-color: #ddd;
+    position: absolute;
+}
+
+#loveMessage {
+    display: none;
+    font-size: 26px;
+    color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>HAPPY VALENTINE'S, MY LOVE 💕</h1>
+
+    <!-- GIF de début que tu as choisi -->
+    <img id="startGif" src="https://media4.giphy.com/media/Bng6O8FwfWbEHIdGsE/giphy.gif" alt="GIF mignon">
+
+    <h2>Naila, will you be my Valentine? 💖</h2>
+
+    <button id="yes" onclick="yesClicked()">YES 💘</button>
+    <button id="no">NOPE 😜</button>
+
+    <!-- Message final + GIF que tu as choisi -->
+    <div id="loveMessage">
+        <img id="endGif" src="https://giffiles.alphacoders.com/138/13804.gif" alt="GIF final" width="300"><br><br>
+        💕 I love you Naila 💕<br>
+        Thank you for being in my life 💖<br><br>
+        🧸💗🌸🎀✨💞
+    </div>
+</div>
+
+<script>
+/* ===== COEURS ===== */
+for (let i = 0; i < 40; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+}
+
+/* ===== BOUTON NO QUI FUIT ===== */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + 80 * Math.random() + "vh";
+});
+
+/* ===== ACTION YES ===== */
+function yesClicked() {
+    document.getElementById("loveMessage").style.display = "block";
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("startGif").style.display = "none";
+    noBtn.style.display = "none";
+}
+</script>
+
+</body>
+</html>
